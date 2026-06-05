@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Your Online Dispensary Legit?</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #ffffff;
+  }
+ 
+  * {
+    box-sizing: border-box;
+  }
+ 
+  .quiz-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+  }
+ 
+  .quiz-label {
+    display: inline-block;
+    background: #1B3A2F;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+ 
+  .quiz-title {
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 700;
+    color: #1B3A2F;
+    line-height: 1.25;
+    margin: 0 0 6px;
+  }
+ 
+  .quiz-subtitle {
+    font-size: 14px;
+    color: #6b7c74;
+    margin: 0 0 28px;
+    line-height: 1.5;
+  }
+ 
+  .progress-bar-track {
+    height: 4px;
+    background: #e8eeeb;
+    border-radius: 4px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+ 
+  .progress-bar-fill {
+    height: 100%;
+    background: #1B3A2F;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+ 
+  .question-counter {
+    font-size: 12px;
+    color: #9aada5;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+ 
+  .question-text {
+    font-size: clamp(15px, 4vw, 17px);
+    font-weight: 600;
+    color: #1B3A2F;
+    margin: 0 0 20px;
+    line-height: 1.45;
+  }
+ 
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+ 
+  .option-btn {
+    background: #ffffff;
+    border: 1.5px solid #d4e0da;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #2d4a3e;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s, transform 0.12s;
+    line-height: 1.4;
+  }
+ 
+  .option-btn:hover {
+    border-color: #1B3A2F;
+    background: #f2f7f4;
+    transform: translateY(-1px);
+  }
+ 
+  .option-btn.selected-yes {
+    border-color: #1B3A2F;
+    background: #eaf2ec;
+    color: #1B3A2F;
+    font-weight: 600;
+  }
+ 
+  .option-btn.selected-no {
+    border-color: #c8a97a;
+    background: #fdf6ec;
+    color: #7a5a2a;
+    font-weight: 600;
+  }
+ 
+  .option-btn:disabled {
+    cursor: default;
+    transform: none;
+  }
+ 
+  .result-card {
+    display: none;
+    background: #f4f8f5;
+    border: 1.5px solid #c8ddd2;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    animation: fadeUp 0.4s ease forwards;
+  }
+ 
+  .result-card.show {
+    display: block;
+  }
+ 
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  .result-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+ 
+  .result-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B3A2F;
+    margin: 0 0 8px;
+  }
+ 
+  .result-body {
+    font-size: 14px;
+    color: #4a6358;
+    line-height: 1.6;
+    margin: 0 0 22px;
+  }
+ 
+  .result-score {
+    display: inline-block;
+    background: #1B3A2F;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+ 
+  .retake-btn {
+    background: none;
+    border: 1.5px solid #1B3A2F;
+    color: #1B3A2F;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+  }
+ 
+  .retake-btn:hover {
+    background: #1B3A2F;
+    color: #ffffff;
+  }
+ 
+  .question-block {
+    animation: fadeUp 0.3s ease forwards;
+  }
+</style>
+</head>
+<body>
+ 
+<div class="quiz-wrap">
+  <div class="quiz-label">Quick Check</div>
+  <h2 class="quiz-title">Is Your Online Dispensary Legit?</h2>
+  <p class="quiz-subtitle">4 questions. Find out if the site you're shopping is worth trusting.</p>
+ 
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+  </div>
+ 
+  <div id="questionBlock" class="question-block">
+    <div class="question-counter" id="questionCounter">Question 1 of 4</div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options" id="optionsContainer"></div>
+  </div>
+ 
+  <div class="result-card" id="resultCard">
+    <div class="result-icon" id="resultIcon"></div>
+    <div class="result-score" id="resultScore"></div>
+    <div class="result-heading" id="resultHeading"></div>
+    <div class="result-body" id="resultBody"></div>
+    <button class="retake-btn" onclick="restartQuiz()">Start Over</button>
+  </div>
+</div>
+ 
+<script>
+  var questions = [
+    {
+      text: "Does the site publish Certificates of Analysis (COAs) for its products?",
+      yes: "Good sign. COAs from independent labs confirm what's actually in the product.",
+      no: "Red flag. No lab results means no way to verify what you're buying."
+    },
+    {
+      text: "Can you easily find a contact page, email address, or live chat?",
+      yes: "Reassuring. A real support channel means someone stands behind the products.",
+      no: "Worth noting. Hard-to-reach brands can leave you stranded if something goes wrong."
+    },
+    {
+      text: "Does the site have reviews on third-party platforms like Reddit, Quora, or Trustpilot?",
+      yes: "Solid. Independent reviews are much harder to fake than on-site testimonials.",
+      no: "Do a quick search before ordering. Real customers tend to leave a trail."
+    },
+    {
+      text: "Is there a clear shipping policy and satisfaction guarantee listed on the site?",
+      yes: "Great. Transparent policies signal a brand that's confident in what they ship.",
+      no: "Proceed carefully. No stated guarantee often means no recourse if things go sideways."
+    }
+  ];
+ 
+  var current = 0;
+  var score = 0;
+  var feedback = [];
+ 
+  function loadQuestion() {
+    var q = questions[current];
+    document.getElementById('questionCounter').textContent = 'Question ' + (current + 1) + ' of ' + questions.length;
+    document.getElementById('questionText').textContent = q.text;
+    document.getElementById('progressFill').style.width = (current / questions.length * 100) + '%';
+ 
+    var container = document.getElementById('optionsContainer');
+    container.innerHTML = '';
+ 
+    var yesBtn = document.createElement('button');
+    yesBtn.className = 'option-btn';
+    yesBtn.textContent = '✓  Yes';
+    yesBtn.onclick = function() { answer(true, yesBtn, noBtn); };
+ 
+    var noBtn = document.createElement('button');
+    noBtn.className = 'option-btn';
+    noBtn.textContent = '✕  No';
+    noBtn.onclick = function() { answer(false, yesBtn, noBtn); };
+ 
+    container.appendChild(yesBtn);
+    container.appendChild(noBtn);
+  }
+ 
+  function answer(isYes, yesBtn, noBtn) {
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+ 
+    if (isYes) {
+      score++;
+      yesBtn.classList.add('selected-yes');
+      feedback.push(questions[current].yes);
+    } else {
+      noBtn.classList.add('selected-no');
+      feedback.push(questions[current].no);
+    }
+ 
+    setTimeout(function() {
+      current++;
+      if (current < questions.length) {
+        var block = document.getElementById('questionBlock');
+        block.style.opacity = '0';
+        setTimeout(function() {
+          loadQuestion();
+          block.style.transition = 'opacity 0.25s';
+          block.style.opacity = '1';
+        }, 200);
+      } else {
+        showResult();
+      }
+    }, 600);
+  }
+ 
+  function showResult() {
+    document.getElementById('questionBlock').style.display = 'none';
+    document.getElementById('progressFill').style.width = '100%';
+ 
+    var card = document.getElementById('resultCard');
+    card.classList.add('show');
+ 
+    var icon, heading, body;
+ 
+    if (score === 4) {
+      icon = '✅';
+      heading = 'Looks Legit';
+      body = 'This dispensary checks all the boxes. Lab testing, real support, verified reviews, and clear policies are the baseline for any brand worth shopping.';
+    } else if (score === 3) {
+      icon = '🟡';
+      heading = 'Mostly There';
+      body = 'Most of the trust signals are in place, but there\'s at least one gap worth watching. It\'s still worth digging a little deeper before committing to a big order.';
+    } else if (score === 2) {
+      icon = '⚠️';
+      heading = 'Proceed With Caution';
+      body = 'A couple of key trust signals are missing. That\'s not automatically a dealbreaker, but it\'s worth doing more research before you hand over your card details.';
+    } else {
+      icon = '🚩';
+      heading = 'Something\'s Off';
+      body = 'Several trust signals are missing. The safest move is to shop somewhere that\'s transparent about lab testing, policies, and who you can contact when things go wrong.';
+    }
+ 
+    document.getElementById('resultIcon').textContent = icon;
+    document.getElementById('resultScore').textContent = score + ' out of 4 checks passed';
+    document.getElementById('resultHeading').textContent = heading;
+    document.getElementById('resultBody').textContent = body;
+  }
+ 
+  function restartQuiz() {
+    current = 0;
+    score = 0;
+    feedback = [];
+ 
+    var card = document.getElementById('resultCard');
+    card.classList.remove('show');
+ 
+    var block = document.getElementById('questionBlock');
+    block.style.display = '';
+    block.style.opacity = '1';
+ 
+    document.getElementById('progressFill').style.width = '0%';
+    loadQuestion();
+  }
+ 
+  loadQuestion();
+</script>
+</body>
+</html>
